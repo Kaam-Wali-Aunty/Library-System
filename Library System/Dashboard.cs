@@ -202,9 +202,19 @@ namespace Library_System
 
         private void button4_Click(object sender, EventArgs e)
         {
-            Transaction transaction = new Transaction(_studentID);  
+            Transaction transaction = new Transaction(_studentID);
             transaction.Show();
-            this.Hide();    
+            this.Hide();
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void pictureBox6_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

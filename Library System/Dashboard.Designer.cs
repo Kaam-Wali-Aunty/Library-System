@@ -58,6 +58,8 @@ namespace Library_System
             pictureBox6 = new PictureBox();
             pictureBox7 = new PictureBox();
             pictureBox8 = new PictureBox();
+            pictureBox9 = new PictureBox();
+            button5 = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
@@ -67,6 +69,7 @@ namespace Library_System
             ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox9).BeginInit();
             SuspendLayout();
             // 
             // panel1
@@ -96,6 +99,7 @@ namespace Library_System
             panel1.Name = "panel1";
             panel1.Size = new Size(1107, 326);
             panel1.TabIndex = 0;
+            panel1.Paint += panel1_Paint;
             // 
             // pictureBox5
             // 
@@ -323,7 +327,7 @@ namespace Library_System
             // button3
             // 
             button3.Font = new Font("Segoe UI Symbol", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button3.Location = new Point(431, 530);
+            button3.Location = new Point(330, 530);
             button3.Name = "button3";
             button3.Size = new Size(208, 33);
             button3.TabIndex = 4;
@@ -334,7 +338,7 @@ namespace Library_System
             // button4
             // 
             button4.Font = new Font("Segoe UI Symbol", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button4.Location = new Point(831, 530);
+            button4.Location = new Point(616, 530);
             button4.Name = "button4";
             button4.Size = new Size(208, 33);
             button4.TabIndex = 6;
@@ -345,12 +349,13 @@ namespace Library_System
             // pictureBox6
             // 
             pictureBox6.Image = (Image)resources.GetObject("pictureBox6.Image");
-            pictureBox6.Location = new Point(872, 351);
+            pictureBox6.Location = new Point(657, 351);
             pictureBox6.Name = "pictureBox6";
             pictureBox6.Size = new Size(141, 141);
             pictureBox6.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox6.TabIndex = 7;
             pictureBox6.TabStop = false;
+            pictureBox6.Click += pictureBox6_Click;
             // 
             // pictureBox7
             // 
@@ -365,18 +370,40 @@ namespace Library_System
             // pictureBox8
             // 
             pictureBox8.Image = (Image)resources.GetObject("pictureBox8.Image");
-            pictureBox8.Location = new Point(466, 351);
+            pictureBox8.Location = new Point(365, 351);
             pictureBox8.Name = "pictureBox8";
             pictureBox8.Size = new Size(141, 141);
             pictureBox8.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox8.TabIndex = 9;
             pictureBox8.TabStop = false;
             // 
+            // pictureBox9
+            // 
+            pictureBox9.Image = (Image)resources.GetObject("pictureBox9.Image");
+            pictureBox9.Location = new Point(914, 351);
+            pictureBox9.Name = "pictureBox9";
+            pictureBox9.Size = new Size(141, 141);
+            pictureBox9.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox9.TabIndex = 11;
+            pictureBox9.TabStop = false;
+            // 
+            // button5
+            // 
+            button5.Font = new Font("Segoe UI Symbol", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button5.Location = new Point(873, 530);
+            button5.Name = "button5";
+            button5.Size = new Size(208, 33);
+            button5.TabIndex = 10;
+            button5.Text = "Notification :)";
+            button5.UseVisualStyleBackColor = true;
+            // 
             // Dashboard
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1105, 659);
+            Controls.Add(pictureBox9);
+            Controls.Add(button5);
             Controls.Add(pictureBox8);
             Controls.Add(pictureBox7);
             Controls.Add(pictureBox6);
@@ -400,6 +427,7 @@ namespace Library_System
             ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox9).EndInit();
             ResumeLayout(false);
         }
 
@@ -437,5 +465,7 @@ namespace Library_System
         private PictureBox pictureBox6;
         private PictureBox pictureBox7;
         private PictureBox pictureBox8;
+        private PictureBox pictureBox9;
+        private Button button5;
     }
 }

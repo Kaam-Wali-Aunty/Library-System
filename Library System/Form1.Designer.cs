@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            button3 = new Button();
             label2 = new Label();
             button1 = new Button();
             label1 = new Label();
@@ -48,14 +49,28 @@
             // panel1
             // 
             panel1.BackColor = Color.DarkGray;
+            panel1.Controls.Add(button3);
             panel1.Controls.Add(label2);
             panel1.Controls.Add(button1);
             panel1.Controls.Add(label1);
             panel1.Controls.Add(pictureBox2);
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(447, 696);
+            panel1.Size = new Size(447, 553);
             panel1.TabIndex = 0;
+            // 
+            // button3
+            // 
+            button3.BackColor = Color.GhostWhite;
+            button3.Font = new Font("Segoe UI Symbol", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button3.ForeColor = Color.Black;
+            button3.Location = new Point(65, 328);
+            button3.Name = "button3";
+            button3.Size = new Size(304, 36);
+            button3.TabIndex = 23;
+            button3.Text = "ADMIN LOGIN";
+            button3.UseVisualStyleBackColor = false;
+            button3.Click += button3_Click;
             // 
             // label2
             // 
@@ -223,5 +238,6 @@
         private Button button2;
         private Label label6;
         private CheckBox checkBox1;
+        private Button button3;
     }
 }

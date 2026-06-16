@@ -103,12 +103,19 @@ namespace Library_System
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
             textBox2.PasswordChar =
-checkBox1.Checked ? '\0' : '*
+checkBox1.Checked ? '\0' : '*';
         }
 
         private void textBox2_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            Admin_login_page admin_Login_Page = new Admin_login_page();
+            admin_Login_Page.Show();
+            this.Hide();
         }
     }
 }

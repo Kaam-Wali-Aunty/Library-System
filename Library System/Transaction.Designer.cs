@@ -48,7 +48,7 @@
             panel1.Controls.Add(pictureBox1);
             panel1.Location = new Point(-3, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(866, 207);
+            panel1.Size = new Size(866, 197);
             panel1.TabIndex = 1;
             panel1.Paint += panel1_Paint;
             // 

@@ -36,14 +36,28 @@
             label1 = new Label();
             pictureBox1 = new PictureBox();
             dataGridView1 = new DataGridView();
+            pictureBox2 = new PictureBox();
+            label3 = new Label();
+            button3 = new Button();
+            textBox2 = new TextBox();
+            label4 = new Label();
+            label5 = new Label();
+            textBox3 = new TextBox();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
             // 
             // panel1
             // 
             panel1.BackColor = Color.DarkGray;
+            panel1.Controls.Add(label5);
+            panel1.Controls.Add(textBox3);
+            panel1.Controls.Add(label4);
+            panel1.Controls.Add(label3);
+            panel1.Controls.Add(button3);
+            panel1.Controls.Add(textBox2);
             panel1.Controls.Add(button2);
             panel1.Controls.Add(label2);
             panel1.Controls.Add(button1);
@@ -71,7 +85,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(217, 110);
+            label2.Location = new Point(217, 77);
             label2.Name = "label2";
             label2.Size = new Size(228, 25);
             label2.TabIndex = 4;
@@ -80,7 +94,7 @@
             // button1
             // 
             button1.Font = new Font("Segoe UI Symbol", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.Location = new Point(713, 108);
+            button1.Location = new Point(713, 75);
             button1.Name = "button1";
             button1.Size = new Size(129, 29);
             button1.TabIndex = 3;
@@ -90,7 +104,7 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(448, 108);
+            textBox1.Location = new Point(448, 75);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(245, 27);
             textBox1.TabIndex = 2;
@@ -124,15 +138,81 @@
             dataGridView1.Location = new Point(0, 230);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(862, 322);
+            dataGridView1.Size = new Size(654, 322);
             dataGridView1.TabIndex = 2;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.Location = new Point(664, 290);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(186, 170);
+            pictureBox2.TabIndex = 6;
+            pictureBox2.TabStop = false;
+            pictureBox2.Click += pictureBox2_Click;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Location = new Point(448, 114);
+            label3.Name = "label3";
+            label3.Size = new Size(236, 25);
+            label3.TabIndex = 9;
+            label3.Text = "EXTEND BOOK DUE DATE";
+            // 
+            // button3
+            // 
+            button3.Font = new Font("Segoe UI Symbol", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button3.Location = new Point(721, 190);
+            button3.Name = "button3";
+            button3.Size = new Size(129, 29);
+            button3.TabIndex = 8;
+            button3.Text = "Return :)";
+            button3.UseVisualStyleBackColor = true;
+            // 
+            // textBox2
+            // 
+            textBox2.Location = new Point(448, 153);
+            textBox2.Name = "textBox2";
+            textBox2.Size = new Size(245, 27);
+            textBox2.TabIndex = 7;
+            textBox2.TextChanged += textBox2_TextChanged;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.Location = new Point(249, 153);
+            label4.Name = "label4";
+            label4.Size = new Size(151, 25);
+            label4.TabIndex = 10;
+            label4.Text = "BOOKID/NAME:";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(249, 190);
+            label5.Name = "label5";
+            label5.Size = new Size(112, 25);
+            label5.TabIndex = 12;
+            label5.Text = "NEW DATE:";
+            // 
+            // textBox3
+            // 
+            textBox3.Location = new Point(448, 190);
+            textBox3.Name = "textBox3";
+            textBox3.Size = new Size(245, 27);
+            textBox3.TabIndex = 11;
+            textBox3.TextChanged += textBox3_TextChanged;
             // 
             // Return
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(862, 551);
+            Controls.Add(pictureBox2);
             Controls.Add(dataGridView1);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
@@ -143,6 +223,7 @@
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);
         }
 
@@ -156,5 +237,12 @@
         private PictureBox pictureBox1;
         private DataGridView dataGridView1;
         private Button button2;
+        private PictureBox pictureBox2;
+        private Label label5;
+        private TextBox textBox3;
+        private Label label4;
+        private Label label3;
+        private Button button3;
+        private TextBox textBox2;
     }
 }

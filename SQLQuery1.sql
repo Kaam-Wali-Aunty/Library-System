@@ -17,7 +17,8 @@ CREATE TABLE Books
     Title VARCHAR(200),
     Author VARCHAR(100),
     Genre Varchar(50),
-    QRCode image,
+    Issue_QRCode image,
+    Return_QRCode image,
     IsAvailable BIT DEFAULT 1
 );
 
@@ -39,4 +40,44 @@ CREATE TABLE Transactions
     FOREIGN KEY (BookID)
     REFERENCES Books(BookID)
 );
-select * from Students;
+
+CREATE TABLE Notifications
+(
+    NotificationID INT PRIMARY KEY IDENTITY(1,1),
+
+    StudentID INT NOT NULL,
+
+    Message VARCHAR(500),
+
+    CreatedAt DATETIME DEFAULT GETDATE(),
+
+    IsRead BIT DEFAULT 0,
+
+    FOREIGN KEY(StudentID)
+    REFERENCES Students(StudentID)
+);
+
+CREATE TABLE Admin
+(
+    AdminID INT PRIMARY KEY,
+    Username VARCHAR(50) NOT NULL,
+    Password VARCHAR(50) NOT NULL
+);
+
+INSERT INTO Admin (AdminID, Username, Password)
+VALUES (1001, 'admin', 'admin123');
+
+SELECT * FROM Admin;
+ALTER TABLE Students
+ADD TotalFine DECIMAL(10,2) DEFAULT 0;
+
+ALTER TABLE Transactions
+ADD FineAmount DECIMAL(10,2) DEFAULT 0,
+    FinePaid BIT DEFAULT 0,
+    Status VARCHAR(20) DEFAULT 'Issued';
+
+select * from Students
+select * from Books
+select * from Transactions
+select * from admin
+

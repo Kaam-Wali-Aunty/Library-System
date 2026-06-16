@@ -1,6 +1,8 @@
 ﻿using Microsoft.Data.SqlClient;
 using System;
 using System.Data;
+using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 
 namespace Library_System
@@ -9,6 +11,7 @@ namespace Library_System
     {
         private int _studentID;
 
+        // Note: Keep your preferred operational connection string variable here
         string connectionString =
             @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\BABER\Documents\LIbrary.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True";
 
@@ -80,9 +83,9 @@ namespace Library_System
                 {
                     con.Open();
 
-                    // Find the active transaction by BookID (numeric) or Book Title
+                    // Find the active transaction by BookID or Book Title
                     string findQuery = @"
-                        SELECT t.TransactionID, b.BookID, b.Title
+                        SELECT t.TransactionID, b.BookID, b.Title, b.Return_QRCode
                         FROM Transactions t
                         INNER JOIN Books b ON t.BookID = b.BookID
                         WHERE t.StudentID = @StudentID
@@ -110,6 +113,10 @@ namespace Library_System
                     int transactionID = Convert.ToInt32(reader["TransactionID"]);
                     int bookID = Convert.ToInt32(reader["BookID"]);
                     string bookTitle = reader["Title"].ToString();
+
+                    // Display Return QR code image to screen safely
+                    DisplayQrCodeFromDb(reader["Return_QRCode"]);
+
                     reader.Close();
 
                     // Confirm return
@@ -145,6 +152,7 @@ namespace Library_System
                         "Return Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     textBox1.Clear();
+                    pictureBox2.Image = null; // Clear image panel context
                     LoadUnreturnedBooks(); // Refresh grid
                 }
             }
@@ -152,6 +160,103 @@ namespace Library_System
             {
                 MessageBox.Show("Error processing return: " + ex.Message,
                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Code logic to Extend the Due Date by an extra 7 days context layer
+        /// </summary>
+        private void button3_Click(object sender, EventArgs e)
+        {
+            // Ensure a cell item record row is selected from the active Grid Layout
+            if (dataGridView1.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a book entry row from the list above to extend its due date.",
+                    "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int transactionID = Convert.ToInt32(dataGridView1.CurrentRow.Cells["TransactionID"].Value);
+            string bookName = dataGridView1.CurrentRow.Cells["BookName"].Value.ToString();
+
+            DialogResult confirm = MessageBox.Show(
+                $"Would you like to extend the due date for \"{bookName}\" by an extra 7 days?",
+                "Confirm Extension", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (confirm != DialogResult.Yes) return;
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+                    string extendQuery = @"
+                        UPDATE Transactions 
+                        SET DueDate = DATEADD(day, 7, DueDate) 
+                        WHERE TransactionID = @TransactionID";
+
+                    using (SqlCommand cmd = new SqlCommand(extendQuery, con))
+                    {
+                        cmd.Parameters.AddWithValue("@TransactionID", transactionID);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+
+                MessageBox.Show("Due date extended successfully by 7 days!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadUnreturnedBooks(); // Refresh DataGridView display data bounds
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating due timeline: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        /// <summary>
+        /// Automatically renders the QR code whenever a user selects a row in the grid
+        /// </summary>
+        private void dataGridView1_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow == null) return;
+
+            int bookID = Convert.ToInt32(dataGridView1.CurrentRow.Cells["BookID"].Value);
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+                    string qrQuery = "SELECT Return_QRCode FROM Books WHERE BookID = @BookID";
+
+                    using (SqlCommand cmd = new SqlCommand(qrQuery, con))
+                    {
+                        cmd.Parameters.AddWithValue("@BookID", bookID);
+                        object qrData = cmd.ExecuteScalar();
+                        DisplayQrCodeFromDb(qrData);
+                    }
+                }
+            }
+            catch
+            { // Catch exceptions silently during passive grid UI row switches
+                pictureBox2.Image = null;
+            }
+        }
+
+        /// <summary>
+        /// Convert image data from SQL Server DB into a viewable control object
+        /// </summary>
+        private void DisplayQrCodeFromDb(object databaseValue)
+        {
+            if (databaseValue == null || databaseValue == DBNull.Value)
+            {
+                pictureBox2.Image = null;
+                return;
+            }
+
+            byte[] qrBytes = (byte[])databaseValue;
+            using (MemoryStream ms = new MemoryStream(qrBytes))
+            {
+                pictureBox2.Image = Image.FromStream(ms);
+                pictureBox2.SizeMode = PictureBoxSizeMode.Zoom; // Scale properly to fit container bounds
             }
         }
 
@@ -168,10 +273,12 @@ namespace Library_System
             Application.Exit();
         }
 
+        // Structural Event Stubs
         private void textBox1_TextChanged(object sender, EventArgs e) { }
-
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e) { }
-
         private void panel1_Paint(object sender, PaintEventArgs e) { }
+        private void pictureBox2_Click(object sender, EventArgs e) { }
+        private void textBox2_TextChanged(object sender, EventArgs e) { }
+        private void textBox3_TextChanged(object sender, EventArgs e) { }
     }
 }
