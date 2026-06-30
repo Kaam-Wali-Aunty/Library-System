@@ -1,4 +1,5 @@
 ﻿
+
 namespace Library_System
 {
     partial class Register
@@ -94,7 +95,7 @@ namespace Library_System
             textBox6.PasswordChar = '*';
             textBox6.Size = new Size(321, 27);
             textBox6.TabIndex = 16;
-            textBox6.TextChanged += textBox2_TextChanged;
+            textBox6.TextChanged += textBox6_TextChanged;
             // 
             // textBox1
             // 
@@ -301,10 +302,9 @@ namespace Library_System
             PerformLayout();
         }
 
-        private void textBox3_TextChanged(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
+
+
+
 
         #endregion
 

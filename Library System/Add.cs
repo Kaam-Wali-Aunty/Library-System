@@ -2,117 +2,219 @@
 using System.Data;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Library_System
 {
     public partial class Add : Form
     {
         private readonly string connectionString =
-            @"Data Source=.\SQLEXPRESS;Initial Catalog=Library;Integrated Security=True;TrustServerCertificate=True";
+        @"Data Source=(LocalDB)\MSSQLLocalDB;
+        AttachDbFilename=C:\Users\BABER\Documents\LIbrary.mdf;
+        Integrated Security=True;
+        Connect Timeout=30";
 
         public Add()
         {
             InitializeComponent();
         }
 
-        private void btnSaveBook_Click(object sender, EventArgs e)
+        private void Add_Load(object sender, EventArgs e)
         {
-            // Gather input fields from your UI textboxes / comboboxes
-            string isbn = textBox1.Text.Trim();
-            string author = textBox2.Text.Trim();
-            string title = textBox3.Text.Trim();
-            string genre = comboBox1.SelectedItem?.ToString() ?? "Other";
-            string quantityInput = textBox5.Text.Trim();
+            comboBox1.Items.Clear();
 
-            // 1. Mandatory Fields Validation
-            if (string.IsNullOrEmpty(isbn) || string.IsNullOrEmpty(title))
+            comboBox1.Items.Add("Action & Adventure");
+            comboBox1.Items.Add("Fantasy");
+            comboBox1.Items.Add("Historical Fiction");
+            comboBox1.Items.Add("Horror");
+            comboBox1.Items.Add("Mystery & Detective");
+            comboBox1.Items.Add("Romance");
+            comboBox1.Items.Add("Sci-Fi (Science Fiction)");
+            comboBox1.Items.Add("Thriller & Suspense");
+            comboBox1.Items.Add("Biography & Memoir");
+            comboBox1.Items.Add("Computer Science & Technology");
+            comboBox1.Items.Add("Science & Nature");
+            comboBox1.Items.Add("Poetry");
+
+            comboBox1.SelectedIndex = 0;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (
+                string.IsNullOrWhiteSpace(textBox1.Text) ||
+                string.IsNullOrWhiteSpace(textBox2.Text) ||
+                string.IsNullOrWhiteSpace(textBox3.Text) ||
+                string.IsNullOrWhiteSpace(textBox5.Text) ||
+                comboBox1.SelectedIndex == -1
+               )
             {
-                MessageBox.Show("ISBN and Title are mandatory fields.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Please fill all fields.",
+                    "Validation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 return;
             }
 
-            // 2. Quantity Numeric Validation
-            if (!int.TryParse(quantityInput, out int quantity) || quantity <= 0)
+            if (!int.TryParse(textBox5.Text, out int quantity))
             {
-                MessageBox.Show("Please enter a valid positive whole number for the quantity.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Quantity must be numeric.",
+                    "Validation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 return;
             }
 
-            // Generate unique actions strings for the scanning screens to decode later
-            string issuePayload = $"LIB_ISSUE_{isbn}";
-            string returnPayload = $"LIB_RETURN_{isbn}";
+            if (quantity <= 0)
+            {
+                MessageBox.Show(
+                    "Quantity must be greater than 0.",
+                    "Validation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
 
-            // Convert to byte arrays matching your database's IMAGE columns
-            byte[] issueQrBytes = QrHandler.GenerateQrCodeBytes(issuePayload);
-            byte[] returnQrBytes = QrHandler.GenerateQrCodeBytes(returnPayload);
-
-            string query = @"
-                INSERT INTO Books (ISBN, Title, Author, Genre, Issue_QRCode, Return_QRCode, IsAvailable)
-                VALUES (@ISBN, @Title, @Author, @Genre, @IssueQR, @ReturnQR, 1);";
+                return;
+            }
 
             try
             {
-                using (SqlConnection con = new SqlConnection(connectionString))
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
                 {
                     con.Open();
 
-                    // 3. Loop through and execute the query for the specified quantity
                     for (int i = 0; i < quantity; i++)
                     {
-                        using (SqlCommand cmd = new SqlCommand(query, con))
-                        {
-                            cmd.Parameters.AddWithValue("@ISBN", isbn);
-                            cmd.Parameters.AddWithValue("@Title", title);
-                            cmd.Parameters.AddWithValue("@Author", author);
-                            cmd.Parameters.AddWithValue("@Genre", genre);
+                        string issuePayload =
+                            $"ISSUE|{textBox1.Text.Trim()}|{textBox2.Text.Trim()}|{Guid.NewGuid()}";
 
-                            // Pass binary objects safely into SQL fields
-                            cmd.Parameters.Add("@IssueQR", SqlDbType.Image).Value = (object)issueQrBytes ?? DBNull.Value;
-                            cmd.Parameters.Add("@ReturnQR", SqlDbType.Image).Value = (object)returnQrBytes ?? DBNull.Value;
+                        string returnPayload =
+                            $"RETURN|{textBox1.Text.Trim()}|{textBox2.Text.Trim()}|{Guid.NewGuid()}";
+
+                        byte[] issueQR =
+                            QrHandler.GenerateQrCodeBytes(issuePayload);
+
+                        byte[] returnQR =
+                            QrHandler.GenerateQrCodeBytes(returnPayload);
+
+                        string query =
+                        @"INSERT INTO Books
+                        (
+                            ISBN,
+                            Title,
+                            Author,
+                            Genre,
+                            Issue_QRCode,
+                            Return_QRCode,
+                            IsAvailable
+                        )
+                        VALUES
+                        (
+                            @ISBN,
+                            @Title,
+                            @Author,
+                            @Genre,
+                            @IssueQR,
+                            @ReturnQR,
+                            1
+                        )";
+
+                        using (SqlCommand cmd =
+                            new SqlCommand(query, con))
+                        {
+                            cmd.Parameters.AddWithValue(
+                                "@ISBN",
+                                textBox1.Text.Trim());
+
+                            cmd.Parameters.AddWithValue(
+                                "@Title",
+                                textBox2.Text.Trim());
+
+                            cmd.Parameters.AddWithValue(
+                                "@Author",
+                                textBox3.Text.Trim());
+
+                            cmd.Parameters.AddWithValue(
+                                "@Genre",
+                                comboBox1.Text);
+
+                            cmd.Parameters.Add(
+                                "@IssueQR",
+                                SqlDbType.Image).Value = issueQR;
+
+                            cmd.Parameters.Add(
+                                "@ReturnQR",
+                                SqlDbType.Image).Value = returnQR;
 
                             cmd.ExecuteNonQuery();
                         }
                     }
+
+                    MessageBox.Show(
+                        quantity + " Book(s) Added Successfully!",
+                        "Success",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+
+                    textBox1.Clear();
+                    textBox2.Clear();
+                    textBox3.Clear();
+                    textBox5.Clear();
+
+                    comboBox1.SelectedIndex = 0;
                 }
-
-                MessageBox.Show($"{quantity} copy/copies of the book added successfully with auto-generated QR Codes!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                // Route back to Inventory Form dashboard
-                NavigateBackToInventory();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Database save failure: {ex.Message}", "Execution Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Database Error:\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
-        // Back / Cancel button implementation
-        private void button1_Click(object sender, EventArgs e)
+        private void button2_Click(object sender, EventArgs e)
         {
-            NavigateBackToInventory();
-        }
+            Admin_Dashboard admin_Dashboard =
+                new Admin_Dashboard(1001);
 
-        private void NavigateBackToInventory()
-        {
-            Inventory inv = new Inventory();
-            inv.Show();
+            admin_Dashboard.Show();
             this.Hide();
         }
 
-        private void Add_Load(object sender, EventArgs e)
+        private void X_Click(object sender, EventArgs e)
         {
-            // Automatically select the first item if genres are loaded in designer
-            if (comboBox1.Items.Count > 0 && comboBox1.SelectedIndex == -1)
-            {
-                comboBox1.SelectedIndex = 0;
-            }
+            Application.Exit();
         }
 
-        // Unused design event placeholders
-        private void textBox1_TextChanged(object sender, EventArgs e) { }
-        private void textBox2_TextChanged(object sender, EventArgs e) { }
-        private void textBox3_TextChanged(object sender, EventArgs e) { }
-        private void textBox5_TextChanged(object sender, EventArgs e) { }
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e) { }
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox3_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox5_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

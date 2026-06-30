@@ -200,6 +200,7 @@ namespace Library_System
             Name = "Admin_login_page";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Admin_login_page";
+            Load += Admin_login_page_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
@@ -207,7 +208,7 @@ namespace Library_System
             PerformLayout();
         }
 
- 
+
 
 
         #endregion

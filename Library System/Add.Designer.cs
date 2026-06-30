@@ -1,4 +1,6 @@
 ﻿
+using Microsoft.Data.SqlClient;
+using System.Data;
 namespace Library_System
 {
     partial class Add
@@ -238,19 +240,13 @@ namespace Library_System
 
         private void label1_Click(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            Application.Exit();
         }
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-           Admin_Dashboard admin_Dashboard = new Admin_Dashboard(adminID);
-            admin_Dashboard.Show();
-            this.Hide();
-        }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
-            throw new NotImplementedException();
+           
         }
 
         #endregion

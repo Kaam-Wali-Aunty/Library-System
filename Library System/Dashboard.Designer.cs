@@ -281,6 +281,7 @@ namespace Library_System
             label2.Size = new Size(65, 25);
             label2.TabIndex = 2;
             label2.Text = "label2";
+            label2.Click += label2_Click;
             // 
             // label1
             // 
@@ -396,6 +397,7 @@ namespace Library_System
             button5.TabIndex = 10;
             button5.Text = "Notification :)";
             button5.UseVisualStyleBackColor = true;
+            button5.Click += button5_Click;
             // 
             // Dashboard
             // 

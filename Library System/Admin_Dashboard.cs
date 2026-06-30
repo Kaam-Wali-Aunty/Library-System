@@ -1,16 +1,18 @@
-﻿using Microsoft.Data.SqlClient;
-using System;
+﻿using System;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
 
 namespace Library_System
 {
     public partial class Admin_Dashboard : Form
     {
-        private string connectionString = "Server=YOUR_SERVER;Database=YOUR_DATABASE;Integrated Security=True;";
+        private readonly int _currentAdminID;
+        private readonly string connectionString = DbConfig.ConnectionString;
 
         public Admin_Dashboard(int adminID)
         {
             InitializeComponent();
+            _currentAdminID = adminID; // Cache logged admin session context if needed
         }
 
         private void Admin_Dashboard_Load(object sender, EventArgs e)
@@ -26,35 +28,50 @@ namespace Library_System
                 {
                     con.Open();
 
-                    // label3 - Total Books Issued (all time)
+                    // 1. Total Books Issued (All-time tracking)
                     string totalIssuedQuery = "SELECT COUNT(*) FROM Transactions";
-                    SqlCommand cmd1 = new SqlCommand(totalIssuedQuery, con);
-                    label3.Text = cmd1.ExecuteScalar().ToString();
+                    using (SqlCommand cmd1 = new SqlCommand(totalIssuedQuery, con))
+                    {
+                        label3.Text = cmd1.ExecuteScalar().ToString();
+                    }
 
-                    // label4 - Overdue Books (Issued, not returned, past DueDate)
+                    // 2. Overdue Books (Safeguarded query using your specific table structure: Issued, unreturned, past due date)
                     string overdueQuery = @"SELECT COUNT(*) FROM Transactions 
                                            WHERE ReturnDate IS NULL 
-                                           AND DueDate < GETDATE() 
-                                           AND Status = 'Issued'";
-                    SqlCommand cmd2 = new SqlCommand(overdueQuery, con);
-                    label4.Text = cmd2.ExecuteScalar().ToString();
+                                           AND DueDate < GETDATE()";
+                    using (SqlCommand cmd2 = new SqlCommand(overdueQuery, con))
+                    {
+                        label4.Text = cmd2.ExecuteScalar().ToString();
+                    }
 
-                    // label5 - Active Books (currently available in inventory)
+                    // 3. Active Inventory Volumes Available
                     string activeBooksQuery = "SELECT COUNT(*) FROM Books WHERE IsAvailable = 1";
-                    SqlCommand cmd3 = new SqlCommand(activeBooksQuery, con);
-                    label5.Text = cmd3.ExecuteScalar().ToString();
+                    using (SqlCommand cmd3 = new SqlCommand(activeBooksQuery, con))
+                    {
+                        label5.Text = cmd3.ExecuteScalar().ToString();
+                    }
 
-                    // label7 - Total Fine Collected (paid fines only)
-                    string fineQuery = @"SELECT ISNULL(SUM(FineAmount), 0) 
-                                         FROM Transactions 
-                                         WHERE FinePaid = 1";
-                    SqlCommand cmd4 = new SqlCommand(fineQuery, con);
-                    label7.Text = "Rs. " + cmd4.ExecuteScalar().ToString();
+                    // 4. Total Fine Collection (sum of all fines recorded on returned books)
+                    string fineQuery = @"SELECT ISNULL(SUM(FineAmount), 0) FROM Transactions WHERE FineAmount > 0";
+
+                    using (SqlCommand cmd4 = new SqlCommand(fineQuery, con))
+                    {
+                        object result = cmd4.ExecuteScalar();
+                        decimal totalFine = 0m; // <-- Fixed the typo here!
+
+                        if (result != null && result != DBNull.Value)
+                        {
+                            totalFine = Convert.ToDecimal(result);
+                        }
+
+                        // Formats decimal value seamlessly to two fractional points (e.g., Rs. 50.00)
+                        label7.Text = "Rs. " + totalFine.ToString("0.00");
+                    }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Database error: " + ex.Message, "Error",
+                MessageBox.Show("Dashboard Sync Failure: " + ex.Message, "Database Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -73,36 +90,45 @@ namespace Library_System
 
         private void button5_Click(object sender, EventArgs e)
         {
-            Most_Borrow_Books most_Borrow_Books = new Most_Borrow_Books();
-            most_Borrow_Books.Show();
+            Most_Borrow_Books mostBorrow = new Most_Borrow_Books();
+            mostBorrow.Show();
             this.Hide();
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
-            Defaulters defaulters = new Defaulters();
-            defaulters.Show();
+            Defaulters defaultersView = new Defaulters();
+            defaultersView.Show();
             this.Hide();
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            Daily_Transaction daily_Transaction = new Daily_Transaction();
-            daily_Transaction.Show();
+            Daily_Transaction dailyTx = new Daily_Transaction();
+            dailyTx.Show();
             this.Hide();
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            Inventory inventory = new Inventory();
-            inventory.Show();
+            Inventory invView = new Inventory();
+            invView.Show();
             this.Hide();
         }
 
+        private void button6_Click(object sender, EventArgs e)
+        {
+            Analytics analytics = new Analytics();
+            analytics.Show();
+            this.Hide();
+        }
+
+        // Clean event handler wrappers
         private void label2_Click(object sender, EventArgs e) { }
         private void label3_Click(object sender, EventArgs e) { }
         private void label4_Click(object sender, EventArgs e) { }
         private void label10_Click(object sender, EventArgs e) { }
         private void panel1_Paint(object sender, PaintEventArgs e) { }
+        private void label7_Click(object sender, EventArgs e) { }
     }
 }

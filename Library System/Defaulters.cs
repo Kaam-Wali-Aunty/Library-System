@@ -9,9 +9,7 @@ namespace Library_System
     {
         private int adminID;
 
-        // Enterprise connection targeting the local SQL Express server
-        private readonly string connectionString =
-            @"Data Source=.\SQLEXPRESS;Initial Catalog=Library;Integrated Security=True;TrustServerCertificate=True";
+        private readonly string connectionString = DbConfig.ConnectionString;
 
         public Defaulters(int adminID = 1001)
         {

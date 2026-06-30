@@ -9,9 +9,7 @@ namespace Library_System
     {
         private int adminID;
 
-        // Decoupled connection string utilizing the local server instance target
-        private readonly string connectionString =
-            @"Data Source=.\SQLEXPRESS;Initial Catalog=Library;Integrated Security=True;TrustServerCertificate=True";
+        private readonly string connectionString = DbConfig.ConnectionString;
 
         public Most_Borrow_Books(int adminID = 1001)
         {

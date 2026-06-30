@@ -10,8 +10,7 @@ namespace Library_System
 
         private int _studentID;
 
-        string connectionString =
-        @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\BABER\Documents\LIbrary.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True";
+        string connectionString = DbConfig.ConnectionString;
 
         public Transaction(int studentID)
         {

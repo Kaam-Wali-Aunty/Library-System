@@ -17,8 +17,7 @@ CREATE TABLE Books
     Title VARCHAR(200),
     Author VARCHAR(100),
     Genre Varchar(50),
-    Issue_QRCode image,
-    Return_QRCode image,
+    QRCode image NULL,
     IsAvailable BIT DEFAULT 1
 );
 
@@ -76,8 +75,18 @@ ADD FineAmount DECIMAL(10,2) DEFAULT 0,
     FinePaid BIT DEFAULT 0,
     Status VARCHAR(20) DEFAULT 'Issued';
 
-select * from Students
-select * from Books
-select * from Transactions
-select * from admin
+ALTER TABLE Books
+ADD Quantity INT DEFAULT 1;
+
+ALTER TABLE Students
+ADD Department VARCHAR(100) NULL;
+
+ALTER TABLE Admin
+ADD Branch VARCHAR(100) NULL;
+ 
+select * from admin;
+
+
+
+
 

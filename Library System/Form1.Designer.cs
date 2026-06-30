@@ -64,7 +64,7 @@
             button3.BackColor = Color.GhostWhite;
             button3.Font = new Font("Segoe UI Symbol", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button3.ForeColor = Color.Black;
-            button3.Location = new Point(65, 328);
+            button3.Location = new Point(75, 326);
             button3.Name = "button3";
             button3.Size = new Size(304, 36);
             button3.TabIndex = 23;

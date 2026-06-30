@@ -53,6 +53,8 @@
             button3 = new Button();
             button4 = new Button();
             button5 = new Button();
+            button6 = new Button();
+            button7 = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
@@ -127,6 +129,7 @@
             label7.Size = new Size(65, 25);
             label7.TabIndex = 26;
             label7.Text = "label7";
+            label7.Click += label7_Click;
             // 
             // label8
             // 
@@ -284,7 +287,7 @@
             // button2
             // 
             button2.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button2.Location = new Point(865, 453);
+            button2.Location = new Point(861, 396);
             button2.Name = "button2";
             button2.Size = new Size(242, 31);
             button2.TabIndex = 31;
@@ -295,7 +298,7 @@
             // button3
             // 
             button3.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button3.Location = new Point(593, 453);
+            button3.Location = new Point(589, 396);
             button3.Name = "button3";
             button3.Size = new Size(242, 31);
             button3.TabIndex = 32;
@@ -306,7 +309,7 @@
             // button4
             // 
             button4.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button4.Location = new Point(302, 453);
+            button4.Location = new Point(298, 396);
             button4.Name = "button4";
             button4.Size = new Size(242, 31);
             button4.TabIndex = 33;
@@ -317,7 +320,7 @@
             // button5
             // 
             button5.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button5.Location = new Point(-5, 453);
+            button5.Location = new Point(-9, 396);
             button5.Name = "button5";
             button5.Size = new Size(242, 31);
             button5.TabIndex = 34;
@@ -325,11 +328,34 @@
             button5.UseVisualStyleBackColor = true;
             button5.Click += button5_Click;
             // 
+            // button6
+            // 
+            button6.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button6.Location = new Point(299, 504);
+            button6.Name = "button6";
+            button6.Size = new Size(242, 31);
+            button6.TabIndex = 35;
+            button6.Text = "Analytics";
+            button6.UseVisualStyleBackColor = true;
+            button6.Click += button6_Click;
+            // 
+            // button7
+            // 
+            button7.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button7.Location = new Point(589, 504);
+            button7.Name = "button7";
+            button7.Size = new Size(242, 31);
+            button7.TabIndex = 36;
+            button7.Text = "Set branch ";
+            button7.UseVisualStyleBackColor = true;
+            // 
             // Admin_Dashboard
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1105, 659);
+            Controls.Add(button7);
+            Controls.Add(button6);
             Controls.Add(button5);
             Controls.Add(button4);
             Controls.Add(button3);
@@ -377,5 +403,7 @@
         private Button button3;
         private Button button4;
         private Button button5;
+        private Button button6;
+        private Button button7;
     }
 }

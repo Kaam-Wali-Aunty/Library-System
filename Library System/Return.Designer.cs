@@ -29,6 +29,12 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            label5 = new Label();
+            textBox3 = new TextBox();
+            label4 = new Label();
+            label3 = new Label();
+            button3 = new Button();
+            textBox2 = new TextBox();
             button2 = new Button();
             label2 = new Label();
             button1 = new Button();
@@ -37,12 +43,6 @@
             pictureBox1 = new PictureBox();
             dataGridView1 = new DataGridView();
             pictureBox2 = new PictureBox();
-            label3 = new Label();
-            button3 = new Button();
-            textBox2 = new TextBox();
-            label4 = new Label();
-            label5 = new Label();
-            textBox3 = new TextBox();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -69,6 +69,62 @@
             panel1.Size = new Size(862, 234);
             panel1.TabIndex = 1;
             panel1.Paint += panel1_Paint;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(249, 190);
+            label5.Name = "label5";
+            label5.Size = new Size(112, 25);
+            label5.TabIndex = 12;
+            label5.Text = "NEW DATE:";
+            // 
+            // textBox3
+            // 
+            textBox3.Location = new Point(448, 190);
+            textBox3.Name = "textBox3";
+            textBox3.Size = new Size(245, 27);
+            textBox3.TabIndex = 11;
+            textBox3.TextChanged += textBox3_TextChanged;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.Location = new Point(249, 153);
+            label4.Name = "label4";
+            label4.Size = new Size(151, 25);
+            label4.TabIndex = 10;
+            label4.Text = "BOOKID/NAME:";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Location = new Point(448, 114);
+            label3.Name = "label3";
+            label3.Size = new Size(236, 25);
+            label3.TabIndex = 9;
+            label3.Text = "EXTEND BOOK DUE DATE";
+            // 
+            // button3
+            // 
+            button3.Font = new Font("Segoe UI Symbol", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button3.Location = new Point(721, 190);
+            button3.Name = "button3";
+            button3.Size = new Size(129, 29);
+            button3.TabIndex = 8;
+            button3.Text = "Return :)";
+            button3.UseVisualStyleBackColor = true;
+            // 
+            // textBox2
+            // 
+            textBox2.Location = new Point(448, 153);
+            textBox2.Name = "textBox2";
+            textBox2.Size = new Size(245, 27);
+            textBox2.TabIndex = 7;
+            textBox2.TextChanged += textBox2_TextChanged;
             // 
             // button2
             // 
@@ -151,62 +207,6 @@
             pictureBox2.TabStop = false;
             pictureBox2.Click += pictureBox2_Click;
             // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(448, 114);
-            label3.Name = "label3";
-            label3.Size = new Size(236, 25);
-            label3.TabIndex = 9;
-            label3.Text = "EXTEND BOOK DUE DATE";
-            // 
-            // button3
-            // 
-            button3.Font = new Font("Segoe UI Symbol", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button3.Location = new Point(721, 190);
-            button3.Name = "button3";
-            button3.Size = new Size(129, 29);
-            button3.TabIndex = 8;
-            button3.Text = "Return :)";
-            button3.UseVisualStyleBackColor = true;
-            // 
-            // textBox2
-            // 
-            textBox2.Location = new Point(448, 153);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(245, 27);
-            textBox2.TabIndex = 7;
-            textBox2.TextChanged += textBox2_TextChanged;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(249, 153);
-            label4.Name = "label4";
-            label4.Size = new Size(151, 25);
-            label4.TabIndex = 10;
-            label4.Text = "BOOKID/NAME:";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI Symbol", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(249, 190);
-            label5.Name = "label5";
-            label5.Size = new Size(112, 25);
-            label5.TabIndex = 12;
-            label5.Text = "NEW DATE:";
-            // 
-            // textBox3
-            // 
-            textBox3.Location = new Point(448, 190);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(245, 27);
-            textBox3.TabIndex = 11;
-            textBox3.TextChanged += textBox3_TextChanged;
-            // 
             // Return
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -219,6 +219,7 @@
             Name = "Return";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Return";
+            Load += Return_Load_1;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();

@@ -2,10 +2,7 @@
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
-using System;
-using Microsoft.Data.SqlClient;
-using System.Windows.Forms;
-using System.Text.RegularExpressions;
+
 namespace Library_System
 {
     public partial class Register : Form
@@ -17,22 +14,22 @@ namespace Library_System
 
         private void button2_Click(object sender, EventArgs e)
         {
-
             // Validation
 
-            if (string.IsNullOrWhiteSpace(textBox1.Text) ||  // UniversityID
-                string.IsNullOrWhiteSpace(textBox3.Text) ||  // FirstName
-                string.IsNullOrWhiteSpace(textBox4.Text) ||  // LastName
-                string.IsNullOrWhiteSpace(textBox5.Text) ||  // Email
-                string.IsNullOrWhiteSpace(textBox6.Text) ||  // Password
-                string.IsNullOrWhiteSpace(textBox7.Text))    // Confirm Password
+            if (string.IsNullOrWhiteSpace(textBox1.Text) || // Student ID
+                string.IsNullOrWhiteSpace(textBox3.Text) || // First Name
+                string.IsNullOrWhiteSpace(textBox4.Text) || // Last Name
+                string.IsNullOrWhiteSpace(textBox5.Text) || // Email
+                string.IsNullOrWhiteSpace(textBox6.Text) || // Password
+                string.IsNullOrWhiteSpace(textBox7.Text))   // Confirm Password
             {
                 MessageBox.Show("Please fill all fields.");
                 return;
             }
 
-            // Gmail validation
-            if (!Regex.IsMatch(textBox5.Text.Trim(),
+            // Gmail Validation
+            if (!Regex.IsMatch(
+                textBox5.Text.Trim(),
                 @"^[a-zA-Z0-9._%+-]+@gmail\.com$"))
             {
                 MessageBox.Show("Email must be a valid Gmail address.");
@@ -40,7 +37,7 @@ namespace Library_System
                 return;
             }
 
-            // Password match
+            // Password Match Validation
             if (textBox6.Text != textBox7.Text)
             {
                 MessageBox.Show("Passwords do not match.");
@@ -48,83 +45,144 @@ namespace Library_System
                 return;
             }
 
-            string connectionString =
-            @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\BABER\Documents\LIbrary.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True";
+            // Extract Department from Student ID
+            string universityID = textBox1.Text.Trim();
+
+            string[] parts = universityID.Split('-');
+
+            if (parts.Length < 3)
+            {
+                MessageBox.Show(
+                    "Invalid Student ID format.\nExample: 2024F-BCS-102");
+                return;
+            }
+
+            string department = parts[1].ToUpper();
+
+            // Optional: Full Department Names
+            switch (department)
+            {
+                case "BCS":
+                    department = "BS Computer Science";
+                    break;
+
+                case "BBA":
+                    department = "Bachelor of Business Administration";
+                    break;
+
+                case "EEE":
+                    department = "Electrical Engineering";
+                    break;
+
+                case "CE":
+                    department = "Civil Engineering";
+                    break;
+
+                case "ME":
+                    department = "Mechanical Engineering";
+                    break;
+            }
+
+            string connectionString = DbConfig.ConnectionString;
 
             try
             {
-                using (SqlConnection con = new SqlConnection(connectionString))
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
                 {
                     con.Open();
 
-                    // Check if University ID already exists
+                    // Check Duplicate Student ID
                     string checkQuery =
-                    "SELECT COUNT(*) FROM Students WHERE UniversityID=@UniversityID";
+                    @"SELECT COUNT(*)
+                      FROM Students
+                      WHERE UniversityID=@UniversityID";
 
-                    SqlCommand checkCmd = new SqlCommand(checkQuery, con);
+                    SqlCommand checkCmd =
+                        new SqlCommand(checkQuery, con);
 
-                    checkCmd.Parameters.AddWithValue("@UniversityID",
-                        textBox1.Text.Trim());
+                    checkCmd.Parameters.AddWithValue(
+                        "@UniversityID",
+                        universityID);
 
-                    int count = (int)checkCmd.ExecuteScalar();
+                    int count =
+                        (int)checkCmd.ExecuteScalar();
 
                     if (count > 0)
                     {
-                        MessageBox.Show("University ID already exists.");
+                        MessageBox.Show(
+                            "Student ID already exists.");
                         return;
                     }
 
-                    string query = @"INSERT INTO Students
-                            (
-                                UniversityID,
-                                FirstName,
-                                LastName,
-                                Email,
-                                Password,
-                                Status
-                            )
-                            VALUES
-                            (
-                                @UniversityID,
-                                @FirstName,
-                                @LastName,
-                                @Email,
-                                @Password,
-                                'Active'
-                            )";
+                    // Insert Student
+                    string query =
+                    @"INSERT INTO Students
+                    (
+                        UniversityID,
+                        FirstName,
+                        LastName,
+                        Email,
+                        Password,
+                        Department,
+                        Status
+                    )
+                    VALUES
+                    (
+                        @UniversityID,
+                        @FirstName,
+                        @LastName,
+                        @Email,
+                        @Password,
+                        @Department,
+                        'Active'
+                    )";
 
-                    SqlCommand cmd = new SqlCommand(query, con);
+                    SqlCommand cmd =
+                        new SqlCommand(query, con);
 
-                    cmd.Parameters.AddWithValue("@UniversityID",
-                    textBox1.Text.Trim());
+                    cmd.Parameters.AddWithValue(
+                        "@UniversityID",
+                        universityID);
 
-                    cmd.Parameters.AddWithValue("@FirstName",
-                    textBox3.Text.Trim());
+                    cmd.Parameters.AddWithValue(
+                        "@FirstName",
+                        textBox3.Text.Trim());
 
-                    cmd.Parameters.AddWithValue("@LastName",
-                    textBox4.Text.Trim());
+                    cmd.Parameters.AddWithValue(
+                        "@LastName",
+                        textBox4.Text.Trim());
 
-                    cmd.Parameters.AddWithValue("@Email",
-                    textBox5.Text.Trim());
+                    cmd.Parameters.AddWithValue(
+                        "@Email",
+                        textBox5.Text.Trim());
 
-                    cmd.Parameters.AddWithValue("@Password",
-                        textBox7.Text);
+                    cmd.Parameters.AddWithValue(
+                        "@Password",
+                        textBox6.Text);
+
+                    cmd.Parameters.AddWithValue(
+                        "@Department",
+                        department);
 
                     cmd.ExecuteNonQuery();
 
-                    MessageBox.Show("Registration Successful!");
+                    MessageBox.Show(
+                        "Registration Successful!");
 
-                    // Clear Textboxes
+                    // Clear Fields
                     textBox1.Clear();
                     textBox3.Clear();
                     textBox4.Clear();
                     textBox5.Clear();
+                    textBox6.Clear();
                     textBox7.Clear();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Database Error: " + ex.Message);
+                MessageBox.Show(
+                    "Database Error: " + ex.Message);
             }
         }
 
@@ -143,15 +201,10 @@ namespace Library_System
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
             textBox6.PasswordChar =
-     checkBox1.Checked ? '\0' : '*';
+                checkBox1.Checked ? '\0' : '*';
 
             textBox7.PasswordChar =
                 checkBox1.Checked ? '\0' : '*';
-        }
-
-        private void textBox2_TextChanged(object sender, EventArgs e)
-        {
-
         }
 
         private void Register_Load(object sender, EventArgs e)
@@ -160,16 +213,6 @@ namespace Library_System
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBox4_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
         {
 
         }
@@ -190,6 +233,15 @@ namespace Library_System
         }
 
         private void textBox7_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+        private void textBox6_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
         {
 
         }

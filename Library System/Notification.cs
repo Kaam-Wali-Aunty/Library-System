@@ -9,9 +9,7 @@ namespace Library_System
     {
         private int _studentID;
 
-        // Using your system configuration profile database string format
-        private readonly string connectionString =
-            @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\BABER\Documents\LIbrary.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True";
+        private readonly string connectionString = DbConfig.ConnectionString;
 
         // Constructor accepting student identity context
         public Notification(int studentID)
@@ -107,6 +105,11 @@ namespace Library_System
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             // Optional click handler hooks
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -43,7 +43,7 @@ namespace Library_System
                 return;
             }
 
-            string connectionString = "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=C:\\Users\\BABER\\Documents\\LIbrary.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True";
+            string connectionString = DbConfig.ConnectionString;
 
             string query = "SELECT StudentID, FirstName, LastName, Status FROM Students WHERE UniversityID = @UniversityID AND password = @Password";
 

@@ -9,9 +9,8 @@ namespace Library_System
     {
         private int adminID;
 
-        // Shared Connection string configuration pointing to your local database instance
-        private readonly string connectionString =
-            @"Data Source=.\SQLEXPRESS;Initial Catalog=Library;Integrated Security=True;TrustServerCertificate=True";
+        //  FIXED: Point to the centralized connection string used by the rest of your application
+        private readonly string connectionString = DbConfig.ConnectionString;
 
         // Main Constructor mapping administrative routing values
         public Remove(int adminID = 1001)
@@ -25,19 +24,12 @@ namespace Library_System
         /// </summary>
         private void button1_Click(object sender, EventArgs e)
         {
-            string bookIdInput = textBox1.Text.Trim();
+            string searchInput = textBox1.Text.Trim();
 
             // 1. Core Input Format Validation
-            if (string.IsNullOrWhiteSpace(bookIdInput))
+            if (string.IsNullOrWhiteSpace(searchInput))
             {
-                MessageBox.Show("Please enter a valid Book ID to proceed.", "Validation Warning",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (!int.TryParse(bookIdInput, out int bookID))
-            {
-                MessageBox.Show("Book ID must be a valid numeric value.", "Validation Warning",
+                MessageBox.Show("Please enter a valid Book ID, ISBN, or Book Title to search and remove.", "Validation Warning",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -48,36 +40,57 @@ namespace Library_System
                 {
                     con.Open();
 
-                    // 2. Data Integrity Verification: Ensure the targeted book asset exists
-                    string checkExistQuery = "SELECT IsAvailable FROM Books WHERE BookID = @BookID;";
-                    object availabilityResult;
+                    // 2. Flexible Search Query: Find the book by ID, precise ISBN, or partial Title match
+                    string searchBookQuery = @"
+                        SELECT BookID, Title, IsAvailable 
+                        FROM Books 
+                        WHERE CAST(BookID AS VARCHAR) = @SearchInput 
+                           OR ISBN = @SearchInput 
+                           OR Title LIKE '%' + @SearchInput + '%';";
 
-                    using (SqlCommand checkCmd = new SqlCommand(checkExistQuery, con))
+                    int foundBookID = 0;
+                    string foundBookTitle = "";
+                    bool isAvailable = false;
+                    bool bookFound = false;
+
+                    using (SqlCommand searchCmd = new SqlCommand(searchBookQuery, con))
                     {
-                        checkCmd.Parameters.AddWithValue("@BookID", bookID);
-                        availabilityResult = checkCmd.ExecuteScalar();
+                        searchCmd.Parameters.AddWithValue("@SearchInput", searchInput);
+
+                        using (SqlDataReader reader = searchCmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                foundBookID = Convert.ToInt32(reader["BookID"]);
+                                foundBookTitle = reader["Title"].ToString();
+                                isAvailable = Convert.ToBoolean(reader["IsAvailable"]);
+                                bookFound = true;
+                            }
+                        }
                     }
 
-                    if (availabilityResult == null)
+                    // 3. Data Integrity Verification: Handle case if book is not found
+                    if (!bookFound)
                     {
-                        MessageBox.Show("The specified Book ID does not exist in the database catalog.", "Item Not Found",
+                        MessageBox.Show("No matching book record was found in the database catalog for your search input.", "Item Not Found",
                             MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
 
-                    // 3. Circulation Status Check: Prevent deletion if copy is currently issued
-                    bool isAvailable = Convert.ToBoolean(availabilityResult);
+                    // 4. Circulation Status Check: Prevent deletion if copy is currently issued
                     if (!isAvailable)
                     {
-                        MessageBox.Show("This copy cannot be deleted because it is currently issued to a student.\n" +
+                        MessageBox.Show($"The book \"{foundBookTitle}\" (ID: {foundBookID}) cannot be deleted because it is currently issued to a student.\n" +
                                         "Please log a Return transaction before discarding this record.", "Asset Protection Alert",
                             MessageBoxButtons.OK, MessageBoxIcon.Stop);
                         return;
                     }
 
-                    // 4. Double-Confirmation Security Challenge Prompt
+                    // 5. Double-Confirmation Security Challenge Prompt displaying precise Book details
                     DialogResult confirmation = MessageBox.Show(
-                        $"Are you absolutely sure you want to permanently delete Book ID {bookID} from your inventory ledger?",
+                        $"Are you absolutely sure you want to permanently delete the following book from your inventory ledger?\n\n" +
+                        $"• Book ID: {foundBookID}\n" +
+                        $"• Title: {foundBookTitle}",
                         "Confirm Permanent Deletion",
                         MessageBoxButtons.YesNo,
                         MessageBoxIcon.Warning);
@@ -87,20 +100,20 @@ namespace Library_System
                         return; // Abort structural action gracefully
                     }
 
-                    // 5. Execution Routine: Safely remove item from database matching constraints
+                    // 6. Execution Routine: Safely remove item from database matching the precise target BookID
                     string deleteQuery = "DELETE FROM Books WHERE BookID = @BookID;";
                     using (SqlCommand deleteCmd = new SqlCommand(deleteQuery, con))
                     {
-                        deleteCmd.Parameters.AddWithValue("@BookID", bookID);
+                        deleteCmd.Parameters.AddWithValue("@BookID", foundBookID);
                         deleteCmd.ExecuteNonQuery();
                     }
+
+                    MessageBox.Show($"\"{foundBookTitle}\" (ID: {foundBookID}) has been successfully cleared from the records ledger.", "Asset Cleared",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    // Reset field layout space automatically on completion
+                    textBox1.Clear();
                 }
-
-                MessageBox.Show($"Book ID {bookID} has been successfully cleared from the records ledger.", "Asset Cleared",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                // Reset field layout space automatically on completion
-                textBox1.Clear();
             }
             catch (SqlException ex) when (ex.Number == 547) // Foreign key constraint error number catch
             {
@@ -130,5 +143,6 @@ namespace Library_System
         // Unused design event layout hooks placeholders
         private void textBox1_TextChanged(object sender, EventArgs e) { }
         private void Remove_Load(object sender, EventArgs e) { }
+        private void panel1_Paint(object sender, PaintEventArgs e) { }
     }
 }

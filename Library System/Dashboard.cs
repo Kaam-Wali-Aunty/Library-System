@@ -9,8 +9,7 @@ namespace Library_System
         private int _studentID;
         private string _fullName;
 
-        string connectionString =
-        @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\BABER\Documents\LIbrary.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True";
+        string connectionString = DbConfig.ConnectionString;
 
         public Dashboard(int studentID, string firstName, string lastName)
         {
@@ -213,6 +212,18 @@ namespace Library_System
         }
 
         private void pictureBox6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            Notification notification = new Notification(_studentID);
+            notification.Show();
+            this.Hide();
+        }
+
+        private void label2_Click(object sender, EventArgs e)
         {
 
         }
