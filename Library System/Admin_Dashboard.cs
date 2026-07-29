@@ -118,7 +118,7 @@ namespace Library_System
 
         private void button6_Click(object sender, EventArgs e)
         {
-            Analytics analytics = new Analytics();
+            Analytics analytics = new Analytics(2);
             analytics.Show();
             this.Hide();
         }
@@ -130,5 +130,12 @@ namespace Library_System
         private void label10_Click(object sender, EventArgs e) { }
         private void panel1_Paint(object sender, PaintEventArgs e) { }
         private void label7_Click(object sender, EventArgs e) { }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            Branch branches = new Branch(); 
+            this.Hide();
+            branches.Show();    
+        }
     }
 }

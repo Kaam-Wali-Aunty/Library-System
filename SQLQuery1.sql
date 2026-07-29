@@ -12,14 +12,31 @@ CREATE TABLE Students
 
 CREATE TABLE Books
 (
-    BookID INT PRIMARY KEY IDENTITY(1,1),
-    ISBN VARCHAR(50),
-    Title VARCHAR(200),
-    Author VARCHAR(100),
-    Genre Varchar(50),
-    QRCode image NULL,
-    IsAvailable BIT DEFAULT 1
+    BookID INT IDENTITY(1001,1) PRIMARY KEY,
+
+    ISBN VARCHAR(20) NOT NULL UNIQUE,
+
+    Title NVARCHAR(200) NOT NULL,
+
+    Author NVARCHAR(100) NOT NULL,
+
+    Genre NVARCHAR(50),
+
+    Publisher NVARCHAR(100),
+
+    PublishYear INT,
+
+    Quantity INT NOT NULL DEFAULT 1
+        CHECK (Quantity >= 0),
+
+    AvailableCopies INT NOT NULL DEFAULT 1
+        CHECK (AvailableCopies >= 0),
+
+    QRCode VARBINARY(MAX),
+
+    IsActive BIT NOT NULL DEFAULT 1
 );
+GO
 
 CREATE TABLE Transactions
 (
@@ -87,6 +104,7 @@ ADD Branch VARCHAR(100) NULL;
 select * from admin;
 
 
-
+DROP TABLE IF EXISTS Books;
+GO
 
 

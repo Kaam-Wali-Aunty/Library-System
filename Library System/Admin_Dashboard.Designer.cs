@@ -348,6 +348,7 @@
             button7.TabIndex = 36;
             button7.Text = "Set branch ";
             button7.UseVisualStyleBackColor = true;
+            button7.Click += button7_Click;
             // 
             // Admin_Dashboard
             // 

@@ -12,6 +12,8 @@ namespace Library_System
 
         public Analytics(int currentAdminID)
         {
+
+               
             InitializeComponent();
             adminID = currentAdminID;
         }
